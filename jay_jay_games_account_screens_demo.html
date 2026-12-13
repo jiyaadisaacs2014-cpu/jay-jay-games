@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JAY JAY Games — Account Screens Demo</title>
+<style>
+:root{--bg:#090b20;--panel:#151936;--panel2:#1d2450;--cyan:#35e7ff;--purple:#9b69ff;--pink:#ff62cb;--text:#f7f7ff;--muted:#aab0d2}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 15% 10%,#20205a 0,transparent 36%),radial-gradient(circle at 90% 85%,#32135b 0,transparent 35%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif;display:grid;place-items:center;padding:22px}
+.wrap{width:min(100%,460px)}.brand{text-align:center;margin-bottom:22px}.logo{width:76px;height:76px;margin:0 auto 12px;border-radius:24px;background:linear-gradient(135deg,var(--cyan),var(--purple));display:grid;place-items:center;box-shadow:0 0 28px #8a6aff66;font-size:36px}.brand h1{margin:0;font-size:30px;letter-spacing:.5px}.brand p{color:var(--muted);margin:7px 0 0}
+.card{background:linear-gradient(160deg,#1a2044f5,#11152ff5);border:1px solid #6f76c455;border-radius:24px;padding:25px;box-shadow:0 20px 70px #0008}.tabs{display:flex;gap:8px;background:#0b1028;padding:6px;border-radius:14px;margin-bottom:22px}.tabs button{flex:1;border:0;border-radius:10px;padding:12px;background:transparent;color:var(--muted);font-weight:700;font-size:15px}.tabs button.active{background:linear-gradient(100deg,#236f9e,#7145bd);color:white}
+h2{margin:0 0 7px;font-size:24px}.sub{margin:0 0 20px;color:var(--muted);font-size:14px;line-height:1.5}.field{margin:14px 0}.field label{display:block;font-size:13px;color:#d9ddff;margin-bottom:7px}.field input{width:100%;padding:14px 15px;border:1px solid #59618e;background:#0c1230;color:white;border-radius:12px;font-size:16px;outline:none}.field input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #35e7ff22}.primary{width:100%;border:0;border-radius:13px;padding:15px;margin-top:12px;background:linear-gradient(100deg,#17b8dc,#7652ec);color:white;font-size:16px;font-weight:800;box-shadow:0 8px 25px #3b8ce344}.secondary{width:100%;border:1px solid #555d8c;border-radius:13px;padding:13px;margin-top:10px;background:#151b3a;color:#e8eaff;font-weight:700;font-size:15px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px 0;color:var(--muted);font-size:13px}.row a{color:var(--cyan);text-decoration:none}.check{display:flex;align-items:center;gap:8px}.check input{accent-color:#8a6aff}.notice{background:#0b2c38;border:1px solid #267b91;color:#baf5ff;padding:12px;border-radius:12px;font-size:12px;line-height:1.5;margin-top:17px}.msg{min-height:20px;color:#ffb6d9;font-size:13px;margin-top:10px}.hidden{display:none}.foot{text-align:center;color:#8e95bc;font-size:11px;margin:16px 8px 0;line-height:1.5}
+@media(max-width:420px){body{padding:14px}.card{padding:19px}.brand h1{font-size:26px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="brand">
+    <div class="logo">♛</div>
+    <h1>JAY JAY Games</h1>
+    <p>Your next game starts here.</p>
+  </header>
+  <section class="card">
+    <div class="tabs">
+      <button id="loginTab" class="active" type="button">Log In</button>
+      <button id="signupTab" type="button">Create Account</button>
+    </div>
+    <form id="loginForm">
+      <h2>Welcome back!</h2>
+      <p class="sub">Log in with your username or Player ID.</p>
+      <div class="field"><label for="loginName">Username or Player ID</label><input id="loginName" autocomplete="username" placeholder="Enter username or Player ID" required></div>
+      <div class="field"><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter password" required></div>
+      <div class="row"><label class="check"><input type="checkbox" id="remember"> Remember me on this device</label><a href="#" id="forgot">Forgot password?</a></div>
+      <button class="primary" type="submit">LOG IN</button>
+      <div class="msg" id="loginMsg" aria-live="polite"></div>
+    </form>
+    <form id="signupForm" class="hidden">
+      <h2>Create your account</h2>
+      <p class="sub">Choose a username and make your JAY JAY Games player profile.</p>
+      <div class="field"><label for="newName">Username</label><input id="newName" autocomplete="username" minlength="3" maxlength="20" placeholder="Choose a username" required></div>
+      <div class="field"><label for="newPassword">Password</label><input id="newPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Create a password (8+ characters)" required></div>
+      <div class="field"><label for="confirmPassword">Confirm password</label><input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Enter password again" required></div>
+      <button class="primary" type="submit">CREATE ACCOUNT</button>
+      <div class="msg" id="signupMsg" aria-live="polite"></div>
+    </form>
+    <div class="notice"><strong>Prototype only:</strong> This is a visual demo. It does not create real accounts, save passwords, or connect to a server. Do not enter a real password. A developer must connect secure authentication and account recovery before launch.</div>
+  </section>
+  <p class="foot">JAY JAY Games • Original gaming design • Account system preview</p>
+</main>
+<script>
+const loginTab=document.getElementById('loginTab'),signupTab=document.getElementById('signupTab');
+const loginForm=document.getElementById('loginForm'),signupForm=document.getElementById('signupForm');
+function show(which){const login=which==='login';loginForm.classList.toggle('hidden',!login);signupForm.classList.toggle('hidden',login);loginTab.classList.toggle('active',login);signupTab.classList.toggle('active',!login)}
+loginTab.addEventListener('click',()=>show('login'));signupTab.addEventListener('click',()=>show('signup'));
+document.getElementById('forgot').addEventListener('click',e=>{e.preventDefault();document.getElementById('loginMsg').textContent='Account recovery is not connected in this demo. A secure recovery method must be added before launch.'});
+signupForm.addEventListener('submit',e=>{e.preventDefault();const p=document.getElementById('newPassword').value,c=document.getElementById('confirmPassword').value;const msg=document.getElementById('signupMsg');msg.textContent=p===c?'Demo screen only: account creation is not connected yet.':'The passwords do not match.';});
+loginForm.addEventListener('submit',e=>{e.preventDefault();document.getElementById('loginMsg').textContent='Demo screen only: login is not connected to real accounts yet.';});
+</script>
+</body>
+</html>
